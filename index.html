@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Text Tools</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f4f4;
+        }
+        textarea {
+            width: 80%;
+            height: 150px;
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px;
+            margin: 10px;
+            cursor: pointer;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🔥 Free Text Tools</h1>
+
+    <div class="box">
+        <textarea id="textInput" placeholder="Type or paste text here..."></textarea>
+        
+        <br>
+        <button onclick="toUpper()">UPPERCASE</button>
+        <button onclick="toLower()">lowercase</button>
+        <button onclick="countWords()">Word Count</button>
+
+        <h3 id="result"></h3>
+    </div>
+
+    <script>
+        function toUpper() {
+            let text = document.getElementById("textInput").value;
+            document.getElementById("textInput").value = text.toUpperCase();
+        }
+
+        function toLower() {
+            let text = document.getElementById("textInput").value;
+            document.getElementById("textInput").value = text.toLowerCase();
+        }
+
+        function countWords() {
+            let text = document.getElementById("textInput").value;
+            let words = text.trim().split(/\s+/).length;
+            document.getElementById("result").innerText = "Words: " + words;
+        }
+    </script>
+
+</body>
+</html>
